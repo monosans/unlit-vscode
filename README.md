@@ -15,13 +15,13 @@ Pure black Visual Studio Code themes for OLED screens: QD-OLED, WOLED, Tandem OL
 
 ## Which theme to pick
 
-Go by the light in your room:
+It is one theme in three brightness levels. Start with `Unlit OLED`, and switch if the text is too dim or too bright for you.
 
-| Theme               | Room           | What is different                                                               |
-| ------------------- | -------------- | ------------------------------------------------------------------------------- |
-| `Unlit OLED`        | Normal light   | The one to start with                                                           |
-| `Unlit OLED Bright` | Daylight       | Brighter text, and borders that still show when the light makes black look gray |
-| `Unlit OLED Dim`    | Dark, at night | Dimmer text with less glow around the letters                                   |
+| Theme               | Text and borders | Good for                                                                       |
+| ------------------- | ---------------- | ------------------------------------------------------------------------------ |
+| `Unlit OLED`        | Medium           | Most screens and rooms                                                         |
+| `Unlit OLED Bright` | Brighter         | A well-lit room, above all on a QD-OLED, where the light makes black look gray |
+| `Unlit OLED Dim`    | Dimmer           | A dark room, where bright letters glow                                         |
 
 <details>
 <summary>Unlit OLED Bright</summary>
