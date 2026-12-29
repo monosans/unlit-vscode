@@ -53,7 +53,7 @@ The three look alike on purpose. They differ where the screens do:
 | `Unlit WOLED`       | Very dark grays can show vertical bands                             | Black popups with a border, an outline instead of a gray line |
 |                     | With a white subpixel, saturated colors are dimmer than white       | The lightest accents                                          |
 | `Unlit Laptop OLED` | Pixels are slow to go from black to very dark gray, which can smear | No very dark grays                                            |
-|                     | Text is small and the glass is glossy                               | Brighter text, comments and line numbers                      |
+|                     | Text is small and the glass often reflects                          | Brighter text, comments and line numbers                      |
 
 There is no theme for each panel generation, such as QD-OLED 3 or 4. Generations differ mostly in brightness and subpixel layout, and a theme can't change either.
 
@@ -75,6 +75,10 @@ Many OLED monitors have an unusual subpixel layout, which leaves colored edges o
 3. Quit VS Code and open it again.
 
 Compare both ways on your screen, because some people find the default sharper.
+
+## Unlit outside VS Code
+
+My builds of [dwm](https://github.com/monosans/dwm), [dmenu](https://github.com/monosans/dmenu) and [st](https://github.com/monosans/st) use the colors of `Unlit QD-OLED`.
 
 ## Changing a color
 
