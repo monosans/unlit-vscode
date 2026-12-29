@@ -1,0 +1,92 @@
+{
+  "name": "unlit",
+  "displayName": "Unlit OLED Theme",
+  "version": "2026.12.1",
+  "description": "Pure black themes for every OLED screen: QD-OLED, WOLED, Tandem OLED and AMOLED. Soft, readable colors for a normal, a bright and a dark room.",
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "amoled",
+    "black",
+    "black theme",
+    "burn-in",
+    "color-theme",
+    "contrast",
+    "dark",
+    "dark theme",
+    "dim",
+    "eye strain",
+    "monitor",
+    "oled",
+    "oled black",
+    "oled theme",
+    "pitch black",
+    "pure black",
+    "qd-oled",
+    "soft",
+    "tandem oled",
+    "theme",
+    "true black",
+    "woled"
+  ],
+  "homepage": "https://github.com/monosans/unlit-vscode",
+  "bugs": {
+    "url": "https://github.com/monosans/unlit-vscode/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/monosans/unlit-vscode"
+  },
+  "publisher": "monosans",
+  "type": "module",
+  "scripts": {
+    "format": "oxfmt",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:e2e": "node ./test/e2e/desktop.mjs",
+    "themes": "node ./build/themes.mjs",
+    "vscode:prepublish": "npm run themes && node ./build/minify-package-json.mjs"
+  },
+  "devDependencies": {
+    "@tsconfig/node22": "22.0.8",
+    "@tsconfig/strictest": "2.0.9",
+    "@types/node": "22.20.8",
+    "@vscode/test-electron": "4.0.0",
+    "@vscode/vsce": "4.1.1",
+    "ovsx": "1.5.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Unlit OLED",
+        "uiTheme": "vs-dark",
+        "path": "./themes/unlit-color-theme.json"
+      },
+      {
+        "label": "Unlit OLED Bright",
+        "uiTheme": "vs-dark",
+        "path": "./themes/unlit-bright-color-theme.json"
+      },
+      {
+        "label": "Unlit OLED Dim",
+        "uiTheme": "vs-dark",
+        "path": "./themes/unlit-dim-color-theme.json"
+      }
+    ]
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#000000",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  }
+}

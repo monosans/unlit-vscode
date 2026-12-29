@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Documentation
+    url: https://github.com/monosans/unlit-vscode#readme
+    about: Installation, which theme to pick, advice for your panel and changing a color.
+  - name: 🔒 Report a security vulnerability
+    url: >-
+      https://github.com/monosans/unlit-vscode/security/advisories/new
+    about: Report it privately instead of opening a public issue.

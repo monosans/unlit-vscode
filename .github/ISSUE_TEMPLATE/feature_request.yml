@@ -1,0 +1,36 @@
+name: ✨ Feature request
+description: >-
+  Suggest a new theme or a change to the colors.
+labels: ["enhancement"]
+body:
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you start
+      options:
+        - label: >-
+            I searched the [existing
+            issues](https://github.com/monosans/unlit-vscode/issues?q=is%3Aissue)
+            and found nothing about this.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: "What are you trying to do, and what gets in the way?"
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: >-
+        What should change? If you tried it with `workbench.colorCustomizations`,
+        paste that.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Workarounds or other approaches you considered.

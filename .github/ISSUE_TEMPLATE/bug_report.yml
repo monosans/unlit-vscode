@@ -1,0 +1,85 @@
+name: "🕹️ Bug report"
+description: >-
+  Is something hard to read, invisible or the wrong color?
+labels: ["bug"]
+body:
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you start
+      options:
+        - label: >-
+            I searched the [existing
+            issues](https://github.com/monosans/unlit-vscode/issues?q=is%3Aissue)
+            and found nothing about this.
+          required: true
+        - label: I can reproduce this on the latest version of the extension.
+          required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "What looks wrong?"
+      description: >-
+        Where it is and what you expected. For syntax colors, add the output of
+        **Developer: Inspect Editor Tokens and Scopes** with the cursor on the
+        word.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: >-
+        A screenshot shows the colors. A photo helps only if the problem is in
+        how the screen shows them.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The smallest piece of code that shows the problem, and its language.
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme
+      options:
+        - Unlit OLED
+        - Unlit OLED Bright
+        - Unlit OLED Dim
+        - All of them
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      description: Shown in the Extensions view.
+    validations:
+      required: true
+  - type: dropdown
+    id: editor
+    attributes:
+      label: Editor
+      options:
+        - Visual Studio Code
+        - Visual Studio Code Insiders
+        - VSCodium
+        - Cursor
+        - Windsurf
+        - vscode.dev or github.dev
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: editor_version
+    attributes:
+      label: Editor version
+      description: "Help → About, or `code --version`."
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Screen
+      description: The monitor or laptop model, if the problem depends on it.

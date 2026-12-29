@@ -1,0 +1,105 @@
+name: CI
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  # A rerun waits for a newer run of the pull request instead of cancelling it.
+  cancel-in-progress: ${{ github.run_attempt == 1 }}
+permissions: {}
+jobs:
+  check:
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs:
+      - e2e
+      - oxlint
+      - package
+      - pre-commit
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # release/v1
+        with:
+          jobs: ${{ toJSON(needs) }}
+  e2e:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+          check-latest: true
+      - run: npm ci
+      - run: npm run themes
+      - run: xvfb-run -a npm run test:e2e
+      - run: npm test
+  oxlint:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+          check-latest: true
+      - run: npm ci
+      - run: npx oxlint
+  package:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+          check-latest: true
+      - run: npm ci --ignore-scripts
+      - run: npx vsce package --out unlit.vsix
+  pre-commit:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.14"
+          enable-cache: false
+      # uvx and the hook environments prek installs don't read .npmrc, so their
+      # dependency cooldown is set here.
+      - run: uvx --no-cache prek run --all-files --show-diff-on-failure
+        env:
+          NPM_CONFIG_MIN_RELEASE_AGE: "3" # days
+          UV_EXCLUDE_NEWER: 3 days
+  rerun:
+    # Reruns the failed jobs up to three times, which gets past flaky tests and
+    # runners that never picked a job up. A job no runner picked up is
+    # `abandoned`: failure() doesn't count it and only a direct `needs` shows
+    # it, so every job is listed there. The Rerun workflow waits for this run to
+    # finish. A fork's pull request is left out: its token is read-only.
+    if: >-
+      ${{ (failure() || contains(needs.*.result, 'abandoned')) && github.run_attempt < 4
+      && (github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name == github.repository) }}
+    needs:
+      - check
+      - e2e
+      - oxlint
+      - package
+      - pre-commit
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: write # to start the Rerun workflow
+    steps:
+      - run: gh workflow run rerun.yml --field "run-id=$GITHUB_RUN_ID"
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}

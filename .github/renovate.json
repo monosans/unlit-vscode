@@ -1,0 +1,36 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "branchTopic": "{{{depNameSanitized}}}-{{{newMajor}}}{{#if separateMinorPatch}}{{#if isPatch}}.{{{newMinor}}}{{/if}}{{/if}}{{#if separateMultipleMinor}}{{#if isMinor}}.{{{newMinor}}}{{/if}}{{/if}}.x",
+  "configMigration": true,
+  "dependencyDashboard": { "enabled": false },
+  "extends": [
+    "config:recommended",
+    ":disableRateLimiting",
+    ":pinDevDependencies",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "lockFileMaintenance": { "enabled": true, "schedule": ["at any time"] },
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    { "matchPackageNames": ["oxfmt", "oxc-project/mirrors-oxfmt"], "groupName": "oxfmt" },
+    { "matchPackageNames": ["oxlint", "oxlint-tsgolint"], "groupName": "oxlint" },
+    { "matchCurrentVersion": "!/^0/", "matchUpdateTypes": ["minor"], "automerge": true },
+    { "matchUpdateTypes": ["lockFileMaintenance", "patch", "replacement"], "automerge": true },
+    { "matchDepTypes": ["devDependencies"], "matchManagers": ["npm"], "automerge": true },
+    { "matchManagers": ["github-actions", "pre-commit"], "automerge": true },
+    {
+      "description": "Node goes up by hand, together with djlint-vscode.",
+      "matchManagers": ["nvm"],
+      "enabled": false
+    },
+    {
+      "description": "Their major versions and replacements follow that Node.",
+      "matchPackageNames": ["@types/node", "/^@tsconfig/node/"],
+      "matchUpdateTypes": ["major", "replacement"],
+      "enabled": false
+    }
+  ],
+  "pre-commit": { "enabled": true },
+  "rollbackPrs": true,
+  "semanticCommits": "enabled"
+}
