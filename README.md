@@ -3,9 +3,9 @@
 [![Visual Studio Marketplace Installs](https://vsmarketplacebadges.dev/installs-short/monosans.unlit.svg?label=Visual%20Studio%20Marketplace%20installs&logo=visualstudio)](https://marketplace.visualstudio.com/items?itemName=monosans.unlit)
 [![Open VSX Downloads](https://img.shields.io/open-vsx/dt/monosans/unlit?label=Open%20VSX%20downloads&logo=vscodium)](https://open-vsx.org/extension/monosans/unlit)
 
-Pure black Visual Studio Code themes for OLED screens: QD-OLED, WOLED, Tandem OLED and the AMOLED in laptops. The background pixels are off, and the text is soft enough to read all day.
+Pure black Visual Studio Code themes, one for each kind of OLED screen: QD-OLED, WOLED and the OLED or AMOLED in laptops. The background pixels are off, and the text is soft enough to read all day.
 
-![Unlit OLED with a Python file open](images/unlit-oled.png)
+![Unlit QD-OLED with a Python file open](images/unlit-qd-oled.png)
 
 ## Installation
 
@@ -15,60 +15,55 @@ Pure black Visual Studio Code themes for OLED screens: QD-OLED, WOLED, Tandem OL
 
 ## Which theme to pick
 
-It is one theme in three brightness levels. Start with `Unlit OLED`, and switch if the text is too dim or too bright for you.
+| Your screen                                       | Theme               |
+| ------------------------------------------------- | ------------------- |
+| QD-OLED monitor or TV, made by Samsung Display    | `Unlit QD-OLED`     |
+| WOLED or Tandem WOLED monitor or TV, made by LG   | `Unlit WOLED`       |
+| Laptop or tablet with OLED, AMOLED or Tandem OLED | `Unlit Laptop OLED` |
 
-| Theme               | Text and borders | Good for                                                                       |
-| ------------------- | ---------------- | ------------------------------------------------------------------------------ |
-| `Unlit OLED`        | Medium           | Most screens and rooms                                                         |
-| `Unlit OLED Bright` | Brighter         | A well-lit room, above all on a QD-OLED, where the light makes black look gray |
-| `Unlit OLED Dim`    | Dimmer           | A dark room, where bright letters glow                                         |
+Not sure what your monitor has? The panel type is in its specifications and in most reviews. Until you know, any of the three works on any OLED screen.
 
 <details>
-<summary>Unlit OLED Bright</summary>
+<summary>Unlit WOLED</summary>
 
-![Unlit OLED Bright with a Python file open](images/unlit-oled-bright.png)
+![Unlit WOLED with a list of suggestions open](images/unlit-woled.png)
 
 </details>
 
 <details>
-<summary>Unlit OLED Dim</summary>
+<summary>Unlit Laptop OLED</summary>
 
-![Unlit OLED Dim with a Python file open](images/unlit-oled-dim.png)
+![Unlit Laptop OLED with a list of suggestions open](images/unlit-laptop-oled.png)
 
 </details>
 
-To switch between two of them together with the system's light and dark mode:
+## What each theme does for its screen
 
-```json
-"window.autoDetectColorScheme": true,
-"workbench.preferredLightColorTheme": "Unlit OLED Bright",
-"workbench.preferredDarkColorTheme": "Unlit OLED Dim"
-```
+The three look alike on purpose. They differ where the screens do:
 
-## What makes it fit an OLED screen
+| Theme               | What the screen does                                                | What the theme does                                           |
+| ------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `Unlit QD-OLED`     | Light in the room makes black look gray, and thin lines disappear   | Brighter borders and popups                                   |
+|                     | Colors are the most saturated                                       | The softest accents                                           |
+| `Unlit WOLED`       | Very dark grays can show vertical bands                             | Black popups with a border, an outline instead of a gray line |
+|                     | Saturated colors are dimmer than white                              | The lightest accents                                          |
+| `Unlit Laptop OLED` | Pixels are slow to go from black to very dark gray, which can smear | No very dark grays                                            |
+|                     | Text is small and the glass is glossy                               | Brighter text, comments and line numbers                      |
+
+There is no theme for each panel generation, such as QD-OLED 3 or 4. Generations differ mostly in brightness and subpixel layout, and a theme can't change either.
+
+## What they share
 
 - **Black is `#000000`.** The editor, side bar, panel, terminal, tabs, title bar and status bar all use it, so most of the window is off.
 - **Little light in the places that never change.** The title bar, status bar and badges have muted text and no bright fills, because a still, bright area is what wears an OLED screen unevenly.
-- **No pure white in code.** Text is `#CCCCCC` in the main theme.
-- **Soft colors.** Many OLED monitors show more saturated colors than the web standard. Unlit's colors are mild to begin with, so they don't turn neon.
+- **No pure white in code.** Text is light gray, so it glows less on black.
 - **Thin borders instead of gray panels.** You can still tell where the side bar ends and the editor starts.
 
 Every theme also has to pass contrast checks: at least 7:1 for text and 4.5:1 for comments and syntax colors.
 
-## Your panel
+## Colored edges on text
 
-There is no theme for each panel generation, because colors can't fix what differs between them. This does help:
-
-| Panel                                     | What you may notice                                          | What to do                                                                       |
-| ----------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------- |
-| QD-OLED with a triangular subpixel layout | Colored edges on text, and black that looks gray in daylight | Use `Unlit OLED Bright` by day, and try [grayscale text](#colored-edges-on-text) |
-| WOLED with a white subpixel               | Colored edges on text                                        | Try [grayscale text](#colored-edges-on-text)                                     |
-| QD-OLED or WOLED with an RGB stripe       | Text as sharp as on an LCD of the same resolution            | Nothing                                                                          |
-| Laptop OLED and AMOLED                    | Usually sharp text, thanks to the high pixel density         | Nothing                                                                          |
-
-### Colored edges on text
-
-On Windows and Linux, VS Code may smooth text for the subpixel layout of an LCD. To turn that off:
+Many OLED monitors have an unusual subpixel layout, which leaves colored edges on letters. Colors in a theme can't fix that, but this may help. On Windows and Linux, VS Code may smooth text for the subpixel layout of an LCD. To turn that off:
 
 1. Run **Preferences: Configure Runtime Arguments** from the Command Palette.
 2. Add `"disable-lcd-text": true`.
@@ -82,10 +77,10 @@ Override any color in `settings.json`. The brackets limit it to one theme:
 
 ```json
 "workbench.colorCustomizations": {
-  "[Unlit OLED]": { "editorCursor.foreground": "#83BDF8" }
+  "[Unlit QD-OLED]": { "editorCursor.foreground": "#83BDF8" }
 },
 "editor.tokenColorCustomizations": {
-  "[Unlit OLED]": { "comments": "#9E9E9E" }
+  "[Unlit QD-OLED]": { "comments": "#9E9E9E" }
 }
 ```
 
