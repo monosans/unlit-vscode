@@ -2,4 +2,4 @@
 
 ## [Unreleased]
 
-- First release, with three pure black themes for OLED screens: `Unlit OLED`, `Unlit OLED Bright` for a well-lit room and `Unlit OLED Dim` for a dark one.
+- First release: a pure black theme for OLED screens in three brightness levels, `Unlit OLED`, `Unlit OLED Bright` and `Unlit OLED Dim`.

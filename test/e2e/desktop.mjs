@@ -9,13 +9,20 @@ const manifest =
   /** @type {{ engines: { vscode: string } }} */
   (JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")));
 
-for (const version of [manifest.engines.vscode.replace("^", ""), "stable"]) {
-  console.log(`\nVS Code ${version}`);
-  await runTests({
-    extensionDevelopmentPath: root,
-    extensionTestsEnv: { UNLIT_VSCODE: version },
-    extensionTestsPath: path.join(root, "test/e2e/suite.cjs"),
-    launchArgs: ["--disable-extensions", "--disable-workspace-trust"],
-    version,
-  });
-}
+const versions = [manifest.engines.vscode.replace("^", ""), "stable"];
+
+await Promise.all(
+  versions.map((version) =>
+    runTests({
+      extensionDevelopmentPath: root,
+      extensionTestsEnv: { UNLIT_VSCODE: version },
+      extensionTestsPath: path.join(root, "test/e2e/suite.cjs"),
+      launchArgs: [
+        "--disable-extensions",
+        "--disable-workspace-trust",
+        `--user-data-dir=${path.join(root, ".vscode-test", `user-data-${version}`)}`,
+      ],
+      version,
+    }),
+  ),
+);

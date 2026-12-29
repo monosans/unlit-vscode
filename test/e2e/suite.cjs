@@ -9,7 +9,7 @@ const vscode = require("vscode");
 const root = path.resolve(__dirname, "../..");
 const { contributes } = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 
-async function apply(label) {
+async function apply(label, kind) {
   const applied = new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error(`${label} was not applied`)), 30_000);
     vscode.window.onDidChangeActiveColorTheme(() => {
@@ -21,8 +21,8 @@ async function apply(label) {
     .getConfiguration("workbench")
     .update("colorTheme", label, vscode.ConfigurationTarget.Global);
   await applied;
-  assert.equal(vscode.window.activeColorTheme.kind, vscode.ColorThemeKind.Dark);
-  console.log(`ok   ${label} applies`);
+  assert.equal(vscode.window.activeColorTheme.kind, kind);
+  console.log(`ok   ${process.env.UNLIT_VSCODE}: ${label} applies`);
 }
 
 async function knownColors() {
@@ -35,14 +35,17 @@ async function knownColors() {
 exports.run = async function run() {
   const known = await knownColors();
   assert.ok(known.size > 500, `the schema lists only ${known.size} colors`);
+  // VS Code starts with the first theme of the extension under development, and
+  // choosing the active theme again changes nothing.
+  await apply("Visual Studio Light", vscode.ColorThemeKind.Light);
   for (const theme of contributes.themes) {
-    await apply(theme.label);
+    await apply(theme.label, vscode.ColorThemeKind.Dark);
     // An older VS Code ignores the colors that came after it.
     if (process.env.UNLIT_VSCODE === "stable") {
       const { colors } = JSON.parse(readFileSync(path.join(root, theme.path), "utf8"));
       const unknown = Object.keys(colors).filter((key) => !known.has(key));
       assert.deepEqual(unknown, [], `${theme.label} sets colors VS Code doesn't have`);
-      console.log(`ok   ${theme.label} sets only colors VS Code has`);
+      console.log(`ok   ${process.env.UNLIT_VSCODE}: ${theme.label} sets only colors VS Code has`);
     }
   }
 };
