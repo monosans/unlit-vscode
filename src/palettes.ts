@@ -49,7 +49,7 @@ export const PALETTES = {
   /*
    * Pixels are slow to go from off to a gray of 1 to 5%, which smears when
    * the page moves, so every gray is lighter than that. Letters are small and
-   * the screen is glossy, so the text is brighter, the secondary text most.
+   * the glass often reflects, so the text is brighter, the secondary text most.
    */
   "unlit-laptop-oled": {
     blue: "#8CC2F8",
