@@ -2,7 +2,7 @@
   "name": "unlit",
   "displayName": "Unlit OLED Theme",
   "version": "2026.12.1",
-  "description": "Pure black themes for every OLED screen: QD-OLED, WOLED, Tandem OLED and AMOLED. Soft, readable colors for a normal, a bright and a dark room.",
+  "description": "Pure black themes tuned for each kind of OLED screen: QD-OLED, WOLED (Tandem OLED too) and laptop OLED or AMOLED. Soft, readable colors and no gray panels.",
   "categories": [
     "Themes"
   ],
@@ -15,8 +15,8 @@
     "contrast",
     "dark",
     "dark theme",
-    "dim",
     "eye strain",
+    "laptop",
     "monitor",
     "oled",
     "oled black",
@@ -65,19 +65,19 @@
   "contributes": {
     "themes": [
       {
-        "label": "Unlit OLED",
+        "label": "Unlit Laptop OLED",
         "uiTheme": "vs-dark",
-        "path": "./themes/unlit-color-theme.json"
+        "path": "./themes/unlit-laptop-oled-color-theme.json"
       },
       {
-        "label": "Unlit OLED Bright",
+        "label": "Unlit QD-OLED",
         "uiTheme": "vs-dark",
-        "path": "./themes/unlit-bright-color-theme.json"
+        "path": "./themes/unlit-qd-oled-color-theme.json"
       },
       {
-        "label": "Unlit OLED Dim",
+        "label": "Unlit WOLED",
         "uiTheme": "vs-dark",
-        "path": "./themes/unlit-dim-color-theme.json"
+        "path": "./themes/unlit-woled-color-theme.json"
       }
     ]
   },

@@ -44,9 +44,9 @@ body:
     attributes:
       label: Theme
       options:
-        - Unlit OLED
-        - Unlit OLED Bright
-        - Unlit OLED Dim
+        - Unlit QD-OLED
+        - Unlit WOLED
+        - Unlit Laptop OLED
         - All of them
     validations:
       required: true

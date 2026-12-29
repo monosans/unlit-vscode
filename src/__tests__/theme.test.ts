@@ -82,6 +82,15 @@ function unreadableText(colors: Record<string, string>): string[] {
     .map(([key]) => key);
 }
 
+/**
+ * @param color - A gray that may be transparent, on black.
+ * @returns Whether it is one of the grays that show bands or smear, 1 to 5%.
+ */
+function isNearBlack(color: string): boolean {
+  const [level = 0] = channels(flatten(color));
+  return level > 0 && level <= 0.05 * 255;
+}
+
 describe.each(Object.entries(PALETTES))("%s", (_id, palette) => {
   const theme = createTheme(palette);
   const selection = flatten(theme.colors["editor.selectionBackground"] ?? "");
@@ -149,12 +158,14 @@ describe("the extension", () => {
     );
   });
 
-  it("has a dimmer and a brighter theme", () => {
-    const texts = [PALETTES["unlit-dim"], PALETTES.unlit, PALETTES["unlit-bright"]].map(
-      ({ text }) => luminance(text),
-    );
+  it("keeps near-black grays out of the WOLED and laptop themes", () => {
+    const fills = [PALETTES["unlit-woled"], PALETTES["unlit-laptop-oled"]].flatMap((palette) => [
+      palette.raised,
+      palette.raisedStrong,
+      palette.highlight,
+      palette.lineHighlight,
+    ]);
 
-    expect(texts).toStrictEqual(texts.toSorted((a, b) => a - b));
-    expect(new Set(texts)).toHaveLength(texts.length);
+    expect(fills.filter((color) => isNearBlack(color))).toStrictEqual([]);
   });
 });

@@ -3,12 +3,7 @@ export const TRANSPARENT = "#00000000";
 const WHITE = "#FFFFFF";
 
 /** White layers that lighten whatever is below them. */
-export const OVERLAY = {
-  active: `${WHITE}26`,
-  faint: `${WHITE}0D`,
-  hover: `${WHITE}14`,
-  strong: `${WHITE}40`,
-};
+export const OVERLAY = { active: `${WHITE}26`, hover: `${WHITE}14`, strong: `${WHITE}40` };
 
 /**
  * @param hex - `#RRGGBB`, or `#RRGGBBAA` with the alpha left out of the result.
