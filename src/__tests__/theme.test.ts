@@ -122,6 +122,16 @@ describe.each(Object.entries(PALETTES))("%s", (_id, palette) => {
     expect(contrast(palette.text, selection)).toBeGreaterThan(4.5);
   });
 
+  it.each(["inserted", "removed"])("has readable %s code in a diff", (change) => {
+    const { [`diffEditor.${change}LineBackground`]: lineColor = BLACK } = theme.colors;
+    const { [`diffEditor.${change}TextBackground`]: wordColor = BLACK } = theme.colors;
+    const line = flatten(lineColor);
+    const word = flatten(wordColor, line);
+
+    expect(contrast(line, BLACK)).toBeGreaterThan(1.15);
+    expect(syntax.filter((color) => contrast(color, word) < 3)).toStrictEqual([]);
+  });
+
   it("has readable text on every background of the interface", () => {
     expect(unreadableText(theme.colors)).toStrictEqual([]);
   });
