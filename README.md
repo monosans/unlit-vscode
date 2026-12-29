@@ -76,10 +76,6 @@ Many OLED monitors have an unusual subpixel layout, which leaves colored edges o
 
 Compare both ways on your screen, because some people find the default sharper.
 
-## Unlit outside VS Code
-
-My builds of [dwm](https://github.com/monosans/dwm), [dmenu](https://github.com/monosans/dmenu) and [st](https://github.com/monosans/st) use the colors of `Unlit QD-OLED`.
-
 ## Changing a color
 
 Override any color in `settings.json`. The brackets limit it to one theme:
