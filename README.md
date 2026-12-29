@@ -15,25 +15,30 @@ Pure black Visual Studio Code themes, one for each kind of OLED screen: QD-OLED,
 
 ## Which theme to pick
 
-| Your screen                                       | Theme               |
-| ------------------------------------------------- | ------------------- |
-| QD-OLED monitor or TV, made by Samsung Display    | `Unlit QD-OLED`     |
-| WOLED or Tandem WOLED monitor or TV, made by LG   | `Unlit WOLED`       |
-| Laptop or tablet with OLED, AMOLED or Tandem OLED | `Unlit Laptop OLED` |
+| Your screen                                                                  | Theme               |
+| ---------------------------------------------------------------------------- | ------------------- |
+| Monitor or TV with a QD-OLED panel                                           | `Unlit QD-OLED`     |
+| Monitor or TV with a WOLED panel, including Tandem WOLED and LG's RGB stripe | `Unlit WOLED`       |
+| Laptop or tablet with any OLED screen                                        | `Unlit Laptop OLED` |
 
-Not sure what your monitor has? The panel type is in its specifications and in most reviews. Until you know, any of the three works on any OLED screen.
+Laptops and tablets have their own kind of panel, RGB OLED, which is neither QD-OLED nor WOLED. It is often sold as AMOLED or Tandem OLED.
 
-<details>
-<summary>Unlit WOLED</summary>
-
-![Unlit WOLED with a list of suggestions open](images/unlit-woled.png)
-
-</details>
+Not sure what your monitor has? The panel type is in most reviews. Until you know, any of the three works on any OLED screen.
 
 <details>
-<summary>Unlit Laptop OLED</summary>
+<summary>Compare the three themes</summary>
 
-![Unlit Laptop OLED with a list of suggestions open](images/unlit-laptop-oled.png)
+`Unlit QD-OLED`:
+
+![Unlit QD-OLED with a list of suggestions open](images/unlit-qd-oled-suggestions.png)
+
+`Unlit WOLED`:
+
+![Unlit WOLED with a list of suggestions open](images/unlit-woled-suggestions.png)
+
+`Unlit Laptop OLED`:
+
+![Unlit Laptop OLED with a list of suggestions open](images/unlit-laptop-oled-suggestions.png)
 
 </details>
 
@@ -46,7 +51,7 @@ The three look alike on purpose. They differ where the screens do:
 | `Unlit QD-OLED`     | Light in the room makes black look gray, and thin lines disappear   | Brighter borders and popups                                   |
 |                     | Colors are the most saturated                                       | The softest accents                                           |
 | `Unlit WOLED`       | Very dark grays can show vertical bands                             | Black popups with a border, an outline instead of a gray line |
-|                     | Saturated colors are dimmer than white                              | The lightest accents                                          |
+|                     | With a white subpixel, saturated colors are dimmer than white       | The lightest accents                                          |
 | `Unlit Laptop OLED` | Pixels are slow to go from black to very dark gray, which can smear | No very dark grays                                            |
 |                     | Text is small and the glass is glossy                               | Brighter text, comments and line numbers                      |
 
