@@ -23,6 +23,7 @@
     "array-callback-return": ["error", { "checkForEach": true }],
     "capitalized-comments": ["error", "always", { "ignoreConsecutiveComments": true }],
     "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "func-name-matching": ["error", "always", { "considerPropertyDescriptor": true }],
     "func-style": ["error", "declaration", { "overrides": { "namedExports": "declaration" } }],
     "grouped-accessor-pairs": ["error", "getBeforeSet", { "enforceForTSTypes": true }],
     "id-length": "off",
@@ -51,7 +52,9 @@
     "no-magic-numbers": "off",
     "no-redeclare": ["error", { "ignoreDeclarationMerge": false }],
     "no-sequences": ["error", { "allowInParentheses": false }],
+    "no-shadow": ["error", { "ignoreTypeValueShadow": false }],
     "no-ternary": "off",
+    "no-unmodified-loop-condition": ["error", { "checkConditionalExpressions": true }],
     "no-unneeded-ternary": ["error", { "defaultAssignment": false }],
     "no-unreachable-loop": "error",
     "no-unsafe-negation": ["error", { "enforceForOrderingRelations": true }],
@@ -72,18 +75,27 @@
     "import/group-exports": "off",
     "import/max-dependencies": "off",
     "import/named": "error",
+    "import/newline-after-import": ["error", { "considerComments": true }],
+    "import/no-commonjs": ["error", { "allowConditionalRequire": false }],
     "import/no-named-export": "off",
     "import/no-namespace": ["error", { "ignore": ["vscode"] }],
     "import/no-nodejs-modules": "off",
     "import/no-relative-parent-imports": "off",
     "import/prefer-default-export": "off",
     "jsdoc/no-bad-blocks": ["error", { "preventAllMultiAsteriskBlocks": true }],
-    "jsdoc/require-param": ["error", { "checkSetters": true }],
+    "jsdoc/require-param": [
+      "error",
+      { "checkRestProperty": true, "checkSetters": true, "useDefaultObjectProperties": true }
+    ],
+    "jsdoc/require-yields": ["error", { "withGeneratorTag": true }],
     "node/no-top-level-await": "off",
     "oxc/no-async-await": "off",
+    "oxc/no-barrel-file": ["error", { "threshold": 0 }],
     "oxc/no-optional-chaining": "off",
     "oxc/no-rest-spread-properties": "off",
+    "promise/always-return": ["error", { "ignoreAssignmentVariable": [] }],
     "promise/avoid-new": "off",
+    "promise/no-callback-in-promise": ["error", { "timeoutsErr": true }],
     "promise/no-return-in-finally": "error",
     "typescript/explicit-member-accessibility": ["error", { "accessibility": "no-public" }],
     "typescript/no-confusing-void-expression": ["error", { "ignoreArrowShorthand": true }],
@@ -118,6 +130,7 @@
       "error",
       { "allowDefaultCaseForExhaustiveSwitch": false, "requireDefaultForNonUnion": true }
     ],
+    "typescript/triple-slash-reference": ["error", { "lib": "never", "types": "never" }],
     "unicorn/catch-error-name": ["error", { "name": "e" }],
     "unicorn/import-style": ["error", { "checkExportFrom": true }],
     "unicorn/no-array-reverse": ["error", { "allowExpressionStatement": false }],
@@ -130,21 +143,7 @@
     "unicorn/prefer-top-level-await": "off"
   },
   "overrides": [
-    {
-      "files": ["build/**/*.mjs"],
-      "rules": {
-        "capitalized-comments": "off",
-        "no-await-in-loop": "off",
-        "no-console": "off",
-        "no-inline-comments": "off",
-        "prefer-named-capture-group": "off",
-        "sort-keys": "off",
-        "jsdoc/require-param-description": "off",
-        "jsdoc/require-returns-description": "off",
-        "node/no-sync": "off",
-        "unicorn/no-await-expression-member": "off"
-      }
-    },
+    { "files": ["build/**/*.mjs"], "rules": { "node/no-sync": "off" } },
     {
       "files": ["**/*.ts"],
       "rules": {
@@ -156,51 +155,24 @@
     {
       "files": ["src/**/__tests__/**/*.ts"],
       "rules": {
-        "capitalized-comments": "off",
         "func-style": "off",
         "no-duplicate-imports": "off",
-        "no-inline-comments": "off",
-        "no-shadow": "off",
-        "sort-keys": "off",
         "node/no-sync": "off",
-        "promise/prefer-await-to-then": "off",
-        "typescript/consistent-type-imports": "off",
-        "typescript/explicit-function-return-type": "off",
-        "typescript/no-unnecessary-type-assertion": "off",
-        "typescript/no-unnecessary-type-conversion": "off",
-        "typescript/no-unsafe-assignment": "off",
-        "typescript/no-unsafe-type-assertion": "off",
-        "typescript/only-throw-error": "off",
-        "typescript/prefer-promise-reject-errors": "off",
-        "typescript/require-await": "off",
-        "typescript/strict-boolean-expressions": "off",
-        "typescript/unbound-method": "off",
-        "unicorn/consistent-function-scoping": "off",
-        "unicorn/custom-error-definition": "off",
-        "unicorn/max-nested-calls": "off",
-        "unicorn/no-await-expression-member": "off",
-        "unicorn/no-unreadable-array-destructuring": "off",
-        "unicorn/prefer-event-target": "off",
-        "unicorn/require-array-join-separator": "off",
-        "unicorn/require-post-message-target-origin": "off"
+        "typescript/no-unsafe-type-assertion": "off"
       }
     },
     {
       "files": ["**/*.test.ts"],
       "plugins": ["vitest"],
       "rules": {
-        "vitest/max-expects": "off",
-        "vitest/no-hooks": "off",
         "vitest/no-importing-vitest-globals": "off",
-        "vitest/prefer-called-times": "off",
         "vitest/prefer-expect-assertions": [
           "error",
           { "onlyFunctionsWithExpectInCallback": true, "onlyFunctionsWithExpectInLoop": true }
         ],
-        "vitest/prefer-import-in-mock": "off",
-        "vitest/prefer-to-be-falsy": "off",
-        "vitest/prefer-to-be-truthy": "off",
+        "vitest/require-mock-type-parameters": ["error", { "checkImportFunctions": true }],
         "vitest/require-test-timeout": "off",
+        "vitest/valid-expect": ["error", { "alwaysAwait": true }],
         "vitest/valid-title": ["error", { "ignoreTypeOfDescribeName": true }]
       }
     },
